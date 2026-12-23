@@ -75,6 +75,14 @@ wrangler secret put PDS_KEY_PASSPHRASE                        # argon2id passphr
 > ⚠️ Keep both secrets safe and stable. Rotating `PDS_JWT_SECRET` invalidates all
 > sessions; losing `PDS_KEY_PASSPHRASE` means signing keys can't be unwrapped.
 
+> ⚠️ **Pick a strong `PDS_KEY_PASSPHRASE`.** This template builds `stelyph-core`
+> with the `lean-auth` feature, which lowers the argon2id memory cost from 19456
+> KiB (the OWASP-aligned default) to 4096 KiB. A Workers isolate cannot spare
+> 19 MiB for a single hash, so the trade is deliberate — but it applies to both
+> account password hashes and the envelope protecting your signing keys, and it
+> makes offline cracking of either materially cheaper. Treat this passphrase as
+> a high-entropy secret (`openssl rand -hex 32`), not a memorable phrase.
+
 ## Step 4 — Deploy
 
 ```bash

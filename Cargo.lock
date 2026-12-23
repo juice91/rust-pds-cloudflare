@@ -1633,6 +1633,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "rust-pds-cloudflare"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "atrium-api",
+ "atrium-crypto",
+ "cid",
+ "console_error_panic_hook",
+ "data-encoding",
+ "futures-util",
+ "http",
+ "js-sys",
+ "rand",
+ "serde",
+ "serde_bytes",
+ "serde_json",
+ "stelyph-core",
+ "tokio",
+ "wasm-bindgen",
+ "worker",
+ "worker-macros",
+]
+
+[[package]]
 name = "rustc_version"
 version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1856,6 +1881,7 @@ checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
 [[package]]
 name = "stelyph-core"
 version = "0.1.0-alpha.3"
+source = "git+https://github.com/Spirallex/rust-pds?rev=6d58101aaa05311ab603662a4c146d37e64d0129#6d58101aaa05311ab603662a4c146d37e64d0129"
 dependencies = [
  "aes-gcm",
  "anyhow",
@@ -1884,31 +1910,6 @@ dependencies = [
  "url",
  "uuid",
  "zeroize",
-]
-
-[[package]]
-name = "stelyph-worker"
-version = "0.1.0-alpha.3"
-dependencies = [
- "anyhow",
- "async-trait",
- "atrium-api",
- "atrium-crypto",
- "cid",
- "console_error_panic_hook",
- "data-encoding",
- "futures-util",
- "http",
- "js-sys",
- "rand",
- "serde",
- "serde_bytes",
- "serde_json",
- "stelyph-core",
- "tokio",
- "wasm-bindgen",
- "worker",
- "worker-macros",
 ]
 
 [[package]]
